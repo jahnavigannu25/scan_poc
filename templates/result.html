@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen p-6 flex justify-center">
+<div class="bg-white shadow-lg rounded-xl p-6 max-w-4xl w-full">
+
+<h2 class="text-2xl font-bold mb-4">Processed Output</h2>
+
+{% if masked %}
+<div class="flex gap-8 mb-4">
+  <div>
+    <p class="text-sm text-gray-500">Risk Score</p>
+    <p class="text-3xl font-bold text-red-600">{{ risk }}</p>
+  </div>
+  <div>
+    <p class="text-sm text-gray-500">Confidence</p>
+    <p class="text-xl font-semibold">{{ confidence }}</p>
+  </div>
+</div>
+{% endif %}
+
+<div class="bg-gray-900 text-green-300 p-4 rounded whitespace-pre-wrap min-h-[300px]">
+{{ text | safe }}
+</div>
+
+<div class="mt-6 flex gap-4">
+<a href="/" class="bg-blue-600 text-white px-4 py-2 rounded">
+Upload Another
+</a>
+
+{% if masked %}
+<a href="/download_masked_pdf" class="bg-green-600 text-white px-4 py-2 rounded">
+Download Masked PDF
+</a>
+{% endif %}
+</div>
+
+</div>
+</body>
+</html>

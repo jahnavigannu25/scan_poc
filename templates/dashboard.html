@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-100 p-10">
+<h1 class="text-3xl font-bold mb-5">Scan Results Dashboard</h1>
+
+<div class="grid grid-cols-3 gap-6">
+
+<div class="bg-white p-6 shadow rounded">
+    <h3 class="text-xl font-bold mb-2">Risk Score</h3>
+    <p class="text-5xl text-red-600 font-bold">{{ risk }}</p>
+    <p class="text-lg">Confidence: {{ confidence }}</p>
+</div>
+
+<div class="col-span-2 bg-white p-6 shadow rounded">
+    <h3 class="text-xl font-bold mb-2">Detected Details</h3>
+    <ul class="space-y-2">
+        {% for f in findings %}
+            <li><b>{{ f.type }}</b>: {{ f.value }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+</div>
+
+{% if pdf_path %}
+<div class="mt-6">
+    <a href="/download/{{ pdf_path }}" class="bg-green-600 text-white p-3 rounded">
+        Download Highlighted PDF
+    </a>
+</div>
+{% endif %}
+
+</body>
+</html>

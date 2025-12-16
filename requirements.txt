@@ -1,0 +1,8 @@
+flask
+pdfminer.six
+pytesseract
+pillow
+pdf2image
+docx2txt
+spacy
+pymupdf

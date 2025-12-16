@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+<div class="bg-white p-8 rounded-xl shadow-lg max-w-2xl w-full">
+
+<h2 class="text-2xl font-bold text-red-600 mb-4">
+⚠ Sensitive Data Detected
+</h2>
+
+<ul class="bg-red-50 p-4 rounded mb-6">
+{% for f in findings %}
+<li><b>{{ f.type }}</b>: {{ f.value }}</li>
+{% endfor %}
+</ul>
+
+<div class="flex gap-4">
+<form action="/mask" method="POST" class="flex-1">
+<input type="hidden" name="original" value="{{ original }}">
+<button class="w-full bg-blue-600 text-white py-2 rounded">
+Mask & Continue
+</button>
+</form>
+
+<form action="/continue" method="POST" class="flex-1">
+<input type="hidden" name="original" value="{{ original }}">
+<button class="w-full bg-gray-700 text-white py-2 rounded">
+Continue Anyway
+</button>
+</form>
+</div>
+
+</div>
+</body>
+</html>
