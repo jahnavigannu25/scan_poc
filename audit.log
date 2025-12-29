@@ -1,0 +1,40 @@
+2025-12-18 20:24:46,109 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-18 20:24:46,109 - [33mPress CTRL+C to quit[0m
+2025-12-18 20:24:46,111 -  * Restarting with stat
+2025-12-18 20:24:54,392 -  * Debugger is active!
+2025-12-18 20:24:54,396 -  * Debugger PIN: 113-303-502
+2025-12-18 20:26:10,247 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-18 20:26:10,248 - [33mPress CTRL+C to quit[0m
+2025-12-18 20:26:10,249 -  * Restarting with stat
+2025-12-18 20:26:15,542 -  * Debugger is active!
+2025-12-18 20:26:15,547 -  * Debugger PIN: 113-303-502
+2025-12-18 20:27:00,810 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-18 20:27:00,810 - [33mPress CTRL+C to quit[0m
+2025-12-18 20:27:00,812 -  * Restarting with stat
+2025-12-18 20:27:06,962 -  * Debugger is active!
+2025-12-18 20:27:06,965 -  * Debugger PIN: 113-303-502
+2025-12-18 20:30:38,147 - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-12-18 20:30:38,147 - [33mPress CTRL+C to quit[0m
+2025-12-18 20:30:38,149 -  * Restarting with stat
+2025-12-18 20:30:43,695 -  * Debugger is active!
+2025-12-18 20:30:43,702 -  * Debugger PIN: 113-303-502
+2025-12-18 20:32:09,316 -  * Detected change in 'C:\\scan_poc\\app.py', reloading
+2025-12-18 20:32:10,127 -  * Restarting with stat
+2025-12-18 20:32:41,917 - PHONE detected
+2025-12-18 20:32:41,917 - CREDIT_CARD detected
+2025-12-18 20:32:41,920 - 127.0.0.1 - - [18/Dec/2025 20:32:41] "POST / HTTP/1.1" 200 -
+2025-12-18 20:37:11,288 - 127.0.0.1 - - [18/Dec/2025 20:37:11] "GET / HTTP/1.1" 200 -
+2025-12-18 20:37:11,558 - 127.0.0.1 - - [18/Dec/2025 20:37:11] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-12-18 20:37:16,486 - 127.0.0.1 - - [18/Dec/2025 20:37:16] "POST / HTTP/1.1" 200 -
+2025-12-18 20:37:21,950 - 127.0.0.1 - - [18/Dec/2025 20:37:21] "GET / HTTP/1.1" 200 -
+2025-12-18 20:37:26,886 - 127.0.0.1 - - [18/Dec/2025 20:37:26] "POST / HTTP/1.1" 200 -
+2025-12-18 20:37:27,889 - 127.0.0.1 - - [18/Dec/2025 20:37:27] "GET / HTTP/1.1" 200 -
+2025-12-18 20:37:39,116 - PHI detected
+2025-12-18 20:37:39,117 - 127.0.0.1 - - [18/Dec/2025 20:37:39] "POST / HTTP/1.1" 200 -
+2025-12-18 20:37:44,241 - 127.0.0.1 - - [18/Dec/2025 20:37:44] "GET / HTTP/1.1" 200 -
+2025-12-18 20:38:01,928 - PHI detected
+2025-12-18 20:38:01,928 - 127.0.0.1 - - [18/Dec/2025 20:38:01] "POST / HTTP/1.1" 200 -

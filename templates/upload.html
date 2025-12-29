@@ -1,21 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head>
-<script src="https://cdn.tailwindcss.com"></script>
-</head>
+{% extends "base.html" %}
+{% block title %}Upload Document{% endblock %}
 
-<body class="bg-gray-100 h-screen flex items-center justify-center">
-<div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
+{% block content %}
+<div class="max-w-lg mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-8">
 
-<h2 class="text-2xl font-bold mb-6 text-center">Upload Document</h2>
+  <h1 class="text-2xl font-semibold text-white mb-2">
+    Pre-LLM Security Scan
+  </h1>
 
-<form method="POST" enctype="multipart/form-data" class="space-y-4">
-<input type="file" name="file" required class="w-full border p-3 rounded">
-<button class="w-full bg-blue-600 text-white py-2 rounded">
-Upload & Scan
-</button>
-</form>
+  <p class="text-sm text-slate-400 mb-6">
+    Upload a document to scan for sensitive data.
+  </p>
+
+  <form method="POST" enctype="multipart/form-data" class="space-y-5">
+
+    <input
+      type="file"
+      name="file"
+      required
+      class="w-full text-sm text-slate-300
+             file:mr-4 file:py-2 file:px-4
+             file:rounded-lg file:border-0
+             file:bg-slate-800 file:text-slate-200
+             hover:file:bg-slate-700 cursor-pointer"
+    />
+
+    <button
+      type="submit"
+      class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500
+             text-white font-medium transition"
+    >
+      Scan Document
+    </button>
+
+  </form>
 
 </div>
-</body>
-</html>
+{% endblock %}

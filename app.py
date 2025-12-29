@@ -1,70 +1,49 @@
-from flask import Flask, render_template, request, send_file
-from scanners.pii_scanner import scan_sensitive, mask_sensitive, highlight_masked_ui
-from utils.extract_text import extract_text_generic
-from utils.risk_engine import calculate_risk_score
-from utils.pdf_highlighter import create_masked_pdf
+from flask import Flask, request, render_template, send_file
 import os
 
+from utils.extract_text import extract_text
+from scanners.engine import scan
+from risk_engine import calculate_risk
+from utils.highlighter import highlight_text
+from utils.masker import mask_text
+from utils.pdf_redactor import mask_pdf
+
 app = Flask(__name__)
-UPLOAD_FOLDER = "uploads"
-os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+UPLOADS = "uploads"
+os.makedirs(UPLOADS, exist_ok=True)
 
-LAST_FILE = None
+LAST_FILE = LAST_TEXT = LAST_FINDINGS = LAST_RISK = None
 
-
-@app.route("/", methods=["GET", "POST"])
+@app.route("/", methods=["GET","POST"])
 def upload():
-    global LAST_FILE
+    global LAST_FILE, LAST_TEXT, LAST_FINDINGS, LAST_RISK
 
     if request.method == "POST":
         file = request.files["file"]
-        path = os.path.join(UPLOAD_FOLDER, file.filename)
+        path = os.path.join(UPLOADS, file.filename)
         file.save(path)
-        LAST_FILE = path
 
-        text = extract_text_generic(path)
-        findings = scan_sensitive(text)
+        text = extract_text(path)
+        findings = scan(text)
+        risk = calculate_risk(findings)
 
-        if findings:
-            return render_template(
-                "warning.html",
-                findings=findings,
-                original=text
-            )
+        LAST_FILE, LAST_TEXT, LAST_FINDINGS, LAST_RISK = path, text, findings, risk
 
-        return render_template("result.html", text=text, masked=False)
+        return render_template("warning.html", findings=findings, risk=risk) \
+            if findings else render_template("result.html")
 
     return render_template("upload.html")
 
+@app.route("/preview")
+def preview():
+    return render_template("preview.html",
+        text=highlight_text(LAST_TEXT, LAST_FINDINGS))
 
-@app.route("/mask", methods=["POST"])
-def mask():
-    original = request.form.get("original", "")
-    masked_text, masked_items, masked_map = mask_sensitive(original)
-
-    highlighted = highlight_masked_ui(masked_text, masked_items)
-    risk, confidence = calculate_risk_score(masked_items)
-
-    app.config["MASKED_MAP"] = masked_map
-
-    return render_template(
-        "result.html",
-        text=highlighted,
-        masked=True,
-        risk=risk,
-        confidence=confidence
-    )
-
-
-@app.route("/download_masked_pdf")
-def download_masked_pdf():
-    masked_map = app.config.get("MASKED_MAP", {})
-    if not masked_map:
-        return "No masked data found", 400
-
-    pdf = create_masked_pdf(LAST_FILE, masked_map)
-    return send_file(pdf, as_attachment=True)
-
+@app.route("/download_masked")
+def download():
+    if LAST_FILE.lower().endswith(".pdf"):
+        return send_file(mask_pdf(LAST_FILE, LAST_FINDINGS), as_attachment=True)
+    return mask_text(LAST_TEXT, LAST_FINDINGS)
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, use_reloader=False)

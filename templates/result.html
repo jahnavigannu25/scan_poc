@@ -1,43 +1,23 @@
-<!DOCTYPE html>
-<html>
-<head>
-<script src="https://cdn.tailwindcss.com"></script>
-</head>
+{% extends "base.html" %}
+{% block title %}Scan Result | Safe{% endblock %}
 
-<body class="bg-gray-100 min-h-screen p-6 flex justify-center">
-<div class="bg-white shadow-lg rounded-xl p-6 max-w-4xl w-full">
+{% block content %}
+<div class="max-w-lg mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-10 text-center">
 
-<h2 class="text-2xl font-bold mb-4">Processed Output</h2>
+  <div class="text-green-400 text-5xl mb-4">✔</div>
 
-{% if masked %}
-<div class="flex gap-8 mb-4">
-  <div>
-    <p class="text-sm text-gray-500">Risk Score</p>
-    <p class="text-3xl font-bold text-red-600">{{ risk }}</p>
-  </div>
-  <div>
-    <p class="text-sm text-gray-500">Confidence</p>
-    <p class="text-xl font-semibold">{{ confidence }}</p>
-  </div>
-</div>
-{% endif %}
+  <h1 class="text-2xl font-semibold text-white mb-2">
+    Upload Allowed
+  </h1>
 
-<div class="bg-gray-900 text-green-300 p-4 rounded whitespace-pre-wrap min-h-[300px]">
-{{ text | safe }}
-</div>
+  <p class="text-sm text-slate-400 mb-6">
+    No sensitive information was detected.
+  </p>
 
-<div class="mt-6 flex gap-4">
-<a href="/" class="bg-blue-600 text-white px-4 py-2 rounded">
-Upload Another
-</a>
-
-{% if masked %}
-<a href="/download_masked_pdf" class="bg-green-600 text-white px-4 py-2 rounded">
-Download Masked PDF
-</a>
-{% endif %}
-</div>
+  <a href="/" class="px-6 py-3 rounded-xl bg-green-600 hover:bg-green-500
+                     text-white font-medium transition">
+    Scan Another File
+  </a>
 
 </div>
-</body>
-</html>
+{% endblock %}

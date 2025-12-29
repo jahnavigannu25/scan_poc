@@ -1,8 +1,8 @@
 flask
-pdfminer.six
+presidio-analyzer
+spacy
 pytesseract
 pillow
-pdf2image
-docx2txt
-spacy
 pymupdf
+docx2txt
+openpyxl
