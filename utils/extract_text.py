@@ -1,29 +1,20 @@
 import os
-import fitz
-import docx2txt
-import openpyxl
-from utils.ocr_utils import ocr_image
+import fitz  # PyMuPDF
 
-def extract_text(path):
+def extract_text(path: str) -> str:
+    """
+    Always returns extracted TEXT (string), never raw PDF bytes
+    """
     ext = os.path.splitext(path)[1].lower()
 
     if ext == ".pdf":
+        text = []
         doc = fitz.open(path)
-        return "\n".join(p.get_text() for p in doc)
+        for page in doc:
+            text.append(page.get_text())
+        doc.close()
+        return "\n".join(text)
 
-    if ext == ".docx":
-        return docx2txt.process(path)
-
-    if ext in [".png", ".jpg", ".jpeg"]:
-        return ocr_image(path)
-
-    if ext == ".xlsx":
-        wb = openpyxl.load_workbook(path)
-        return "\n".join(
-            str(c.value)
-            for s in wb
-            for r in s.iter_rows()
-            for c in r if c.value
-        )
-
-    return ""
+    # fallback for text/code files
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        return f.read()

@@ -8,4 +8,6 @@ logging.basicConfig(
 
 def log(findings):
     for f in findings:
-        logging.info(f"{f['type']} detected")
+        logging.info(
+            f"{f.get('type')} | {f.get('severity')} | {f.get('category')}"
+        )

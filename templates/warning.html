@@ -10,14 +10,19 @@
       Sensitive Data Detected
     </h1>
     <p class="text-sm text-red-300">
-      Please review the detected sensitive information before proceeding.
+      Review the detected categories before proceeding.
     </p>
   </div>
 
-  <!-- Risk Score -->
+  <!-- Overall Risk -->
   <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
-    <p class="text-sm text-slate-400">Risk Score</p>
-    <p class="text-3xl font-bold text-red-400">{{ risk }}</p>
+    <p class="text-sm text-slate-400">Overall Risk</p>
+    <p class="text-3xl font-bold text-red-400">
+      {% if risk >= 90 %}CRITICAL
+      {% elif risk >= 70 %}HIGH
+      {% else %}MEDIUM
+      {% endif %}
+    </p>
   </div>
 
   <!-- Findings Table -->
@@ -25,20 +30,27 @@
     <table class="w-full text-sm">
       <thead class="bg-slate-800 text-slate-400">
         <tr>
-          <th class="px-5 py-3 text-left">Type</th>
-          <th class="px-5 py-3 text-left">Detected Value</th>
-          <th class="px-5 py-3 text-left">Score</th>
+          <th class="px-5 py-3 text-left">Category</th>
+          <th class="px-5 py-3 text-left">Count</th>
+          <th class="px-5 py-3 text-left">Severity</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-800">
-        {% for f in findings %}
+        {% for type, data in findings.items() %}
         <tr>
-          <td class="px-5 py-3 text-white">{{ f.type }}</td>
-          <td class="px-5 py-3 text-xs text-slate-300 break-all">
-            {{ f.value }}
+          <td class="px-5 py-3 text-white">
+            {{ type.replace("_", " ") }}
           </td>
-          <td class="px-5 py-3 text-sm text-slate-300">
-            {{ f.score if f.score is not none else 0 }}%
+          <td class="px-5 py-3 text-slate-300">
+            {{ data.count }}
+          </td>
+          <td class="px-5 py-3">
+            <span class="px-2 py-1 rounded text-xs font-medium
+              {% if data.severity == 'CRITICAL' %} bg-red-600
+              {% elif data.severity == 'HIGH' %} bg-orange-500
+              {% else %} bg-green-600 {% endif %}">
+              {{ data.severity }}
+            </span>
           </td>
         </tr>
         {% endfor %}
@@ -55,7 +67,7 @@
 
     <a href="/download_masked"
        class="px-6 py-3 bg-green-600 hover:bg-green-500 rounded-xl text-white">
-      Download Masked PDF
+      Download Masked File
     </a>
 
     <a href="/"
